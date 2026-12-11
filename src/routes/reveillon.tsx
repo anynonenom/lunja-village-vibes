@@ -19,8 +19,7 @@ import { WHATSAPP } from "@/components/chrome";
 import { PRICE, saveReveillonBooking, type Formula } from "@/lib/reveillon-booking";
 import lunjaLogo from "@/assets/lunja-logo.png";
 import party from "@/assets/party.jpg";
-import heroPhoto from "@/assets/nye-hero.jpg";
-import heroPhotoMobile from "@/assets/nye-hero-mobile.jpg";
+import heroPhoto from "@/assets/nye-hero-village.jpg";
 import bungalowImg from "@/assets/bungalow.jpg";
 import apartmentImg from "@/assets/apartment.jpg";
 
@@ -394,17 +393,14 @@ function ReveillonPage() {
       <section className="relative isolate flex min-h-[100svh] cursor-crosshair items-center overflow-hidden bg-[#07091A] text-white">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_70%_10%,#1B2350_0%,#0B0F2A_45%,#07091A_80%)]" />
         <div className="nye-stars absolute inset-0 -z-10" aria-hidden />
-        {/* party photo, full-bleed */}
+        {/* Lunja Village at dusk, full-bleed */}
         <div className="absolute inset-0 -z-10" aria-hidden>
-          <picture>
-            <source media="(min-width: 768px)" srcSet={heroPhoto} />
-            <img
-              src={heroPhotoMobile}
-              alt=""
-              className="h-full w-full object-cover object-[center_35%] md:object-[60%_center]"
-              fetchPriority="high"
-            />
-          </picture>
+          <img
+            src={heroPhoto}
+            alt=""
+            className="h-full w-full object-cover object-[68%_center] md:object-center"
+            fetchPriority="high"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-[#07091A]/55 via-[#07091A]/45 to-[#07091A]/90 lg:hidden" />
           <div className="absolute inset-0 hidden bg-gradient-to-r from-[#07091A]/90 via-[#07091A]/45 to-transparent lg:block" />
           <div className="absolute inset-x-0 bottom-0 hidden h-1/3 bg-gradient-to-t from-[#07091A]/80 to-transparent lg:block" />
