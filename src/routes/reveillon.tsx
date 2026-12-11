@@ -20,8 +20,8 @@ import { PRICE, saveReveillonBooking, type Formula } from "@/lib/reveillon-booki
 import lunjaLogo from "@/assets/lunja-logo.png";
 import party from "@/assets/party.jpg";
 import heroPhoto from "@/assets/nye-hero-village.jpg";
-import bungalowImg from "@/assets/bungalow.jpg";
-import apartmentImg from "@/assets/apartment.jpg";
+import bungalowImg from "@/assets/nye-bungalow.jpg";
+import apartmentImg from "@/assets/nye-appartement.jpg";
 
 const RES_EMAIL = "reservations@lunjavillage.com";
 const RES_PHONE = "0528296767";
@@ -54,6 +54,7 @@ const FORMULAS: {
   title: string;
   line: string;
   img: string;
+  imgPos?: string;
   from: string;
   cta: string;
 }[] = [
@@ -70,6 +71,7 @@ const FORMULAS: {
     title: "Fête + appartement",
     line: "On dîne, on danse, on dort sur place",
     img: apartmentImg,
+    imgPos: "object-[center_62%]",
     from: `+ ${PRICE.apartment} MAD`,
     cta: "Je dors sur place",
   },
@@ -536,7 +538,7 @@ function ReveillonPage() {
                   <img
                     src={f.img}
                     alt=""
-                    className="h-56 w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className={`h-56 w-full object-cover transition-transform duration-700 group-hover:scale-105 ${f.imgPos ?? ""}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/35 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
