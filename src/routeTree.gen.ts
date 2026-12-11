@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as StayRouteImport } from './routes/stay'
+import { Route as ReveillonRouteImport } from './routes/reveillon'
 import { Route as MapLunjaRouteImport } from './routes/map-lunja'
 import { Route as LunjaMapRouteImport } from './routes/lunja-map'
 import { Route as LunjaDriveRouteImport } from './routes/lunja-drive'
@@ -21,6 +22,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const StayRoute = StayRouteImport.update({
   id: '/stay',
   path: '/stay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReveillonRoute = ReveillonRouteImport.update({
+  id: '/reveillon',
+  path: '/reveillon',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapLunjaRoute = MapLunjaRouteImport.update({
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/lunja-drive': typeof LunjaDriveRoute
   '/lunja-map': typeof LunjaMapRoute
   '/map-lunja': typeof MapLunjaRoute
+  '/reveillon': typeof ReveillonRoute
   '/stay': typeof StayRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/lunja-drive': typeof LunjaDriveRoute
   '/lunja-map': typeof LunjaMapRoute
   '/map-lunja': typeof MapLunjaRoute
+  '/reveillon': typeof ReveillonRoute
   '/stay': typeof StayRoute
 }
 export interface FileRoutesById {
@@ -88,6 +96,7 @@ export interface FileRoutesById {
   '/lunja-drive': typeof LunjaDriveRoute
   '/lunja-map': typeof LunjaMapRoute
   '/map-lunja': typeof MapLunjaRoute
+  '/reveillon': typeof ReveillonRoute
   '/stay': typeof StayRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/lunja-drive'
     | '/lunja-map'
     | '/map-lunja'
+    | '/reveillon'
     | '/stay'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/lunja-drive'
     | '/lunja-map'
     | '/map-lunja'
+    | '/reveillon'
     | '/stay'
   id:
     | '__root__'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/lunja-drive'
     | '/lunja-map'
     | '/map-lunja'
+    | '/reveillon'
     | '/stay'
   fileRoutesById: FileRoutesById
 }
@@ -131,6 +143,7 @@ export interface RootRouteChildren {
   LunjaDriveRoute: typeof LunjaDriveRoute
   LunjaMapRoute: typeof LunjaMapRoute
   MapLunjaRoute: typeof MapLunjaRoute
+  ReveillonRoute: typeof ReveillonRoute
   StayRoute: typeof StayRoute
 }
 
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/stay'
       fullPath: '/stay'
       preLoaderRoute: typeof StayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reveillon': {
+      id: '/reveillon'
+      path: '/reveillon'
+      fullPath: '/reveillon'
+      preLoaderRoute: typeof ReveillonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map-lunja': {
@@ -203,6 +223,7 @@ const rootRouteChildren: RootRouteChildren = {
   LunjaDriveRoute: LunjaDriveRoute,
   LunjaMapRoute: LunjaMapRoute,
   MapLunjaRoute: MapLunjaRoute,
+  ReveillonRoute: ReveillonRoute,
   StayRoute: StayRoute,
 }
 export const routeTree = rootRouteImport

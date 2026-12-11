@@ -519,6 +519,9 @@ function JojoPage() {
             <a href="#map" className="transition-colors hover:text-[#c9971a]">Le plan</a>
             <a href="#rooms" className="transition-colors hover:text-[#c9971a]">Dormir</a>
             <a href="#doorstep" className="transition-colors hover:text-[#c9971a]">Aux alentours</a>
+            <Link to="/reveillon" className="rounded-full bg-neutral-900 px-3 py-1.5 text-[#FFE600] transition-transform hover:-translate-y-0.5">
+              Réveillon 31.12
+            </Link>
           </nav>
 
           <a
@@ -530,6 +533,14 @@ function JojoPage() {
         </div>
       </header>
       {/* header is fixed; the hero sits behind it, so no spacer needed */}
+
+      {/* New Year's Eve teaser */}
+      <Link
+        to="/reveillon"
+        className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full border-2 border-[#FFE600] bg-neutral-900 px-4 py-2.5 font-display text-xs uppercase tracking-widest text-white shadow-lg transition-transform hover:-translate-y-0.5 sm:text-sm"
+      >
+        <span className="text-[#FFE600]">✦</span> Réveillon 31.12 · Réserver
+      </Link>
 
       {/* ---------------- Hero (ported from the classic version) ---------------- */}
       <section className="relative flex min-h-[62svh] items-center overflow-hidden grain sm:min-h-[72vh]">
