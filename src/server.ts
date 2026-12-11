@@ -44,8 +44,23 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Domains dedicated to the New Year's Eve page: their home page opens /reveillon.
+const REVEILLON_HOSTS = new Set(["lunja-reveillon.vercel.app"]);
+
+function reveillonHostRedirect(request: Request): Response | undefined {
+  const url = new URL(request.url);
+  const host = (request.headers.get("x-forwarded-host") ?? url.host).toLowerCase();
+  if (!REVEILLON_HOSTS.has(host) || url.pathname !== "/") return undefined;
+  return new Response(null, {
+    status: 302,
+    headers: { location: `/reveillon${url.search}` },
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const domainRedirect = reveillonHostRedirect(request);
+    if (domainRedirect) return domainRedirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

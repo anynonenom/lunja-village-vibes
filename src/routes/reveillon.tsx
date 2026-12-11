@@ -745,7 +745,7 @@ function BookingTicket({
                 <span className="block font-display text-lg font-black uppercase leading-tight">
                   {f.title}
                 </span>
-                <span className="text-xs text-neutral-600">{f.from}</span>
+                {f.id === "diner" && <span className="text-xs text-neutral-600">{f.from}</span>}
               </label>
             ))}
           </div>

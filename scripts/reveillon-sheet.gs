@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /**
  * Lunja Village · Réveillon bookings → this Google Sheet.
  *
